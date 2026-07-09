@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voting Pemilihan Karyawan</title>
+  <style>
+    :root {
+      --primary: #5b3cc4;
+      --dark: #1f2937;
+      --muted: #6b7280;
+      --bg: #f4f6fb;
+      --white: #ffffff;
+      --success: #15803d;
+      --danger: #dc2626;
+    }
+
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ede9fe, #f8fafc, #dbeafe);
+      color: var(--dark);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    button, select {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+      background: var(--primary);
+    }
+
+    button:hover { opacity: .9; }
+
+    .admin-btn {
+      background: #ede9fe;
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 10px auto 50px;
+      padding: 0 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin: 25px auto 30px;
+      max-width: 720px;
+    }
+
+    .hero h1 { margin-bottom: 10px; }
+    .hero p { color: var(--muted); line-height: 1.6; }
+
+    .department-box {
+      max-width: 500px;
+      margin: 0 auto 30px;
+      padding: 20px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    }
+
+    .department-box label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    select {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      background: white;
+    }
+
+    .position-section {
+      margin-top: 35px;
+      padding: 28px;
+      background: rgba(255,255,255,.7);
+      border-radius: 20px;
+    }
+
+    .position-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      background: #ede9fe;
+      color: var(--primary);
+      padding: 7px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .candidate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .candidate-card {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,.07);
+      transition: .2s;
+    }
+
+    .candidate-card:hover {
+      transform: translateY(-4px);
+      border-color: #c4b5fd;
+    }
+
+    .candidate-card.selected {
+      border-color: var(--primary);
+      background: #f5f3ff;
+    }
+
+    .candidate-photo {
+      width: 105px;
+      height: 105px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #ede9fe;
+    }
+
+    .candidate-card h3 { margin: 5px 0; }
+    .candidate-card p { color: var(--muted); font-size: 13px; min-height: 36px; }
+
+    .select-candidate {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .submit-area {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .submit-vote {
+      padding: 14px 28px;
+      font-size: 16px;
+      background: var(--success);
+    }
+
+    #adminPage { display: none; }
+
+    .admin-header {
+      background: linear-gradient(135deg, #4c1d95, #7c3aed);
+      color: white;
+      padding: 28px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .summary-card, .result-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.07);
+    }
+
+    .summary-card small { color: var(--muted); }
+    .summary-card strong {
+      display: block;
+      font-size: 30px;
+      color: var(--primary);
+      margin-top: 8px;
+    }
+
+    .result-card { margin-bottom: 22px; }
+    .result-card h2 { margin-top: 0; }
+
+    .department-result {
+      border: 1px solid #e5e7eb;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    .department-result h4 {
+      margin: 0 0 12px;
+      color: var(--primary);
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+    }
+
+    .result-row:last-child { border-bottom: none; }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .back-btn { background: #4b5563; }
+    .reset-btn { background: var(--danger); }
+
+    @media (max-width: 600px) {
+      .navbar { padding: 16px; }
+      .position-section { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">ARTOTEL BATAM </div>
+    <button class="admin-btn" onclick="loginAdmin()">Login Admin</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- HALAMAN VOTING -->
+    <section id="votingPage">
+      <div class="hero">
+        <h1>Pemilihan Karyawan</h1>
+        <p>Pilih satu calon untuk setiap jabatan. Hasil voting hanya dapat dilihat oleh admin.</p>
+      </div>
+
+      <div class="department-box">
+        <label for="department">Pilih Department Anda</label>
+        <select id="department">
+          <option value="">-- Pilih Department --</option>
+          <option value="Front Office">Front Office</option>
+          <option value="Housekeeping">Housekeeping</option>
+          <option value="Food & Beverage">Food & Beverage</option>
+          <option value="Sales & Marketing">Sales & Marketing</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Finance">Finance</option>
+          <option value="Human Resources">Human Resources</option>
+        </select>
+      </div>
+
+      <section class="position-section">
+        <div class="position-title">
+          <span class="badge">Best Artist Q2</span>
+          <h2>Best Artist Q2</h2>
+        </div>
+
+        <div class="candidate-grid">
+          <article class="candidate-card" id="employeeA">
+            <img class="candidate-photo" src="https://i.pravatar.cc/200?img=12" alt="Foto Andi Pratama">
+            <h3>Kandidat 1</h3>
+            <p>Front Office </p>
+            <button class="select-candidate" onclick="selectCandidate('employee', 'Andi Pratama', 'employeeA')">Pilih Andi</button>
+          </article>
+
+          <article class="candidate-card" id="employeeB">
+            <img class="candidate-photo" src="https://i.pravatar.cc/200?img=47" alt="Foto Bunga Lestari">
+            <h3>Kandidat 2</h3>
+            <p>Housekeeping </p>
+            <button class="select-candidate" onclick="selectCandidate('employee', 'Bunga Lestari', 'employeeB')">Pilih Bunga</button>
+          </article>
+
+          <article class="candidate-card" id="employeeC">
+            <img class="candidate-photo" src="https://i.pravatar.cc/200?img=33" alt="Foto Cahyo Wijaya">
+            <h3>Kandidat 3</h3>
+            <p>Engineering</p>
+            <button class="select-candidate" onclick="selectCandidate('employee', 'Cahyo Wijaya', 'employeeC')">Pilih Cahyo</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="position-section">
+        <div class="position-title">
+          <span class="badge">Best Artist of the year ARTOTEL BATAM</span>
+          <h2>Best Artist OF The Year ARTOTEL BATAM </h2>
+        </div>
+
+        <div class="candidate-grid">
+          <article class="candidate-card" id="leaderA">
+            <img class="candidate-photo" src="https://i.pravatar.cc/200?img=5" alt="Foto Dedi Saputra">
+            <h3>Kandidat 1</h3>
+            <p>Food & Beverage — </p>
+            <button class="select-candidate" onclick="selectCandidate('leader', 'Dedi Saputra', 'leaderA')">Pilih Dedi</button>
+          </article>
+
+          <article class="candidate-card" id="leaderB">
+            <img class="candidate-photo" src="https://i.pravatar.cc/200?img=44" alt="Foto Eka Wulandari">
+            <h3>Kandidat 2</h3>
+            <p>Sales & Marketing —</p>
+            <button class="select-candidate" onclick="selectCandidate('leader', 'Eka Wulandari', 'leaderB')">Pilih Eka</button>
+          </article>
+
+          <article class="candidate-card" id="leaderC">
+            <img class="candidate-photo" src="https://i.pravatar.cc/" alt="Foto Fajar Ramadhan">
+            <h3>Kandidat 3</h3>
+            <p>Finance — </p>
+            <button class="select-candidate" onclick="selectCandidate('leader', 'Fajar Ramadhan', 'leaderC')">Pilih Fajar</button>
+          </article>
+        </div>
+      </section>
+
+      <div class="submit-area">
+        <button class="submit-vote" onclick="submitVote()">Kirim Voting Saya</button>
+      </div>
+    </section>
+
+    <!-- HALAMAN ADMIN -->
+    <section id="adminPage">
+      <div class="admin-header">
+        <h1>Dashboard Admin Voting</h1>
+        <p>Akumulasi hasil voting berdasarkan jabatan dan department.</p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <small>TOTAL PEMILIH</small>
+          <strong id="totalVoters">0</strong>
+        </div>
+        <div class="summary-card">
+          <small>DEPARTMENT BERPARTISIPASI</small>
+          <strong id="totalDepartments">0</strong>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h2>Akumulasi Best Employee</h2>
+        <div id="employeeResults"></div>
+      </div>
+
+      <div class="result-card">
+        <h2>Akumulasi Best Leader</h2>
+        <div id="leaderResults"></div>
+      </div>
+
+      <div class="actions">
+        <button class="back-btn" onclick="backToVoting()">Kembali ke Voting</button>
+        <button class="reset-btn" onclick="resetVotes()">Reset Semua Hasil</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ADMIN_PASSWORD = "admin123";
+
+    let selectedEmployee = "";
+    let selectedLeader = "";
+
+    let votingData = [];
+
+    const employeeCandidates = ["Andi Pratama", "Bunga Lestari", "Cahyo Wijaya"];
+    const leaderCandidates = ["Dedi Saputra", "Eka Wulandari", "Fajar Ramadhan"];
+
+    function selectCandidate(type, candidate, cardId) {
+      if (type === "employee") {
+        selectedEmployee = candidate;
+        document.querySelectorAll("[id^='employee']").forEach(card => {
+          card.classList.remove("selected");
+        });
+      } else {
+        selectedLeader = candidate;
+        document.querySelectorAll("[id^='leader']").forEach(card => {
+          card.classList.remove("selected");
+        });
+      }
+
+      document.getElementById(cardId).classList.add("selected");
+    }
+
+    function submitVote() {
+      const department = document.getElementById("department").value;
+
+      if (!department) {
+        alert("Silakan pilih department terlebih dahulu.");
+        return;
+      }
+
+      if (!selectedEmployee || !selectedLeader) {
+        alert("Silakan pilih calon untuk kedua jabatan.");
+        return;
+      }
+
+      const confirmation = confirm(
+        "Department: " + department +
+        "\nBest Employee: " + selectedEmployee +
+        "\nBest Leader: " + selectedLeader +
+        "\n\nYakin ingin mengirim voting?"
+      );
+
+      if (!confirmation) return;
+
+      votingData.push({
+        department: department,
+        employee: selectedEmployee,
+        leader: selectedLeader
+      });
+
+      alert("Voting berhasil dikirim. Terima kasih atas partisipasi Anda.");
+
+      selectedEmployee = "";
+      selectedLeader = "";
+      document.getElementById("department").value = "";
+
+      document.querySelectorAll(".candidate-card").forEach(card => {
+        card.classList.remove("selected");
+      });
+    }
+
+    function loginAdmin() {
+      const password = prompt("Masukkan password admin:");
+
+      if (password === ADMIN_PASSWORD) {
+        updateAdminResults();
+        document.getElementById("votingPage").style.display = "none";
+        document.getElementById("adminPage").style.display = "block";
+      } else if (password !== null) {
+        alert("Password admin salah.");
+      }
+    }
+
+    function backToVoting() {
+      document.getElementById("adminPage").style.display = "none";
+      document.getElementById("votingPage").style.display = "block";
+    }
+
+    function updateAdminResults() {
+      const departments = [...new Set(votingData.map(item => item.department))];
+
+      document.getElementById("totalVoters").textContent = votingData.length;
+      document.getElementById("totalDepartments").textContent = departments.length;
+
+      renderResults("employeeResults", "employee", employeeCandidates, departments);
+      renderResults("leaderResults", "leader", leaderCandidates, departments);
+    }
+
+    function renderResults(containerId, position, candidates, departments) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      if (departments.length === 0) {
+        container.innerHTML = "<p style='color:#6b7280'>Belum ada suara masuk.</p>";
+        return;
+      }
+
+      departments.forEach(department => {
+        const departmentVotes = votingData.filter(item => item.department === department);
+
+        let html = `
+          <div class="department-result">
+            <h4>${department}</h4>
+        `;
+
+        candidates.forEach(candidate => {
+          const total = departmentVotes.filter(item => item[position] === candidate).length;
+          html += `
+            <div class="result-row">
+              <span>${candidate}</span>
+              <strong>${total} suara</strong>
+            </div>
+          `;
+        });
+
+        html += "</div>";
+        container.innerHTML += html;
+      });
+
+      let totalHtml = `
+        <div class="department-result" style="border-color:#c4b5fd;background:#fafaff">
+          <h4>Total Keseluruhan</h4>
+      `;
+
+      candidates.forEach(candidate => {
+        const total = votingData.filter(item => item[position] === candidate).length;
+        totalHtml += `
+          <div class="result-row">
+            <span>${candidate}</span>
+            <strong>${total} suara</strong>
+          </div>
+        `;
+      });
+
+      totalHtml += "</div>";
+      container.innerHTML += totalHtml;
+    }
+
+    function resetVotes() {
+      if (confirm("Yakin ingin menghapus seluruh hasil voting?")) {
+        votingData = [];
+        updateAdminResults();
+        alert("Seluruh hasil voting berhasil direset.");
+      }
+    }
+  </script>
+</body>
+</html>
+```
